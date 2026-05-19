@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- CONFIGURAÇÕES BÁSICAS DO SITE -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TÍTULO QUE APARECE NA ABA DO NAVEGADOR -->
+  <title>Jana Andrade | Estética Premium</title>
+
+  <!-- DESCRIÇÃO PARA GOOGLE / SEO BÁSICO -->
+  <meta 
+    name="description" 
+    content="Clínica de estética premium especializada em cuidados faciais, corporais e autoestima feminina."
+  />
+
+  <!-- FONTE DO GOOGLE: você pode trocar por outra se quiser -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" 
+    rel="stylesheet"
+  >
+
+  <style>
+    /* 
+      ======================================================
+      CONFIGURAÇÕES GERAIS DO SITE
+      Aqui você altera cores principais, fontes e padrões.
+      ======================================================
+    */
+
+    :root {
+      /* Cor principal do site */
+      --rosa-principal: #c98fa9;
+
+      /* Rosa mais claro usado no fundo */
+      --rosa-claro: #f7e8ef;
+
+      /* Rosa intermediário para cards e detalhes */
+      --rosa-card: #efd1dd;
+
+      /* Cor escura dos textos principais */
+      --texto-escuro: #241920;
+
+      /* Cor dos textos secundários */
+      --texto-suave: #6f5d67;
+
+      /* Branco usado nos cards */
+      --branco: #ffffff;
+
+      /* Cor de borda suave */
+      --borda: rgba(70, 40, 55, 0.12);
+
+      /* Sombra padrão dos elementos flutuantes */
+      --sombra: 0 24px 70px rgba(118, 64, 91, 0.18);
+
+      /* Arredondamento padrão */
+      --radius-grande: 38px;
+      --radius-medio: 24px;
+      --radius-pequeno: 14px;
+    }
+
+    /* Remove espaçamentos padrões e melhora cálculo de largura */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(213, 151, 177, 0.35), transparent 32%),
+        linear-gradient(135deg, #f8e7ef 0%, #fff7fa 48%, #f7e1eb 100%);
+      color: var(--texto-escuro);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 
+      Container central do site.
+      Altere o max-width se quiser o conteúdo mais largo ou mais estreito.
+    */
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* 
+      ======================================================
+      CABEÇALHO / MENU
+      Aqui altera logo, nome da clínica, links e botão.
+      ======================================================
+    */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 24px 0;
+      transition: 0.3s ease;
+    }
+
+    header.scrolled {
+      padding: 14px 0;
+      background: rgba(255, 247, 250, 0.86);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(70, 40, 55, 0.08);
+    }
+
+    .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  /* Mantém logo, menu e botão alinhados na mesma linha */
+  flex-wrap: nowrap;
+}
+
+    /* Área da logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Círculo onde pode ficar uma imagem ou iniciais da marca */
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(201, 143, 169, 0.35);
+      border: 1px solid rgba(201, 143, 169, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #7d4961;
+    }
+
+    /* Nome principal da marca */
+    .logo-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 0.8px;
+      font-weight: 600;
+    }
+
+    /* Subtítulo abaixo da logo */
+    .logo-text span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      margin-top: -2px;
+    }
+
+    .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 15px;
+  color: #594650;
+
+  /* Impede que os itens do menu quebrem em duas linhas */
+  white-space: nowrap;
+}
+
+    .nav-links a {
+      position: relative;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #9f5878;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 0;
+      height: 2px;
+      background: var(--rosa-principal);
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Botão principal do menu */
+    .btn-header {
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: var(--rosa-principal);
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 16px 38px rgba(201, 143, 169, 0.35);
+      transition: 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 50px rgba(201, 143, 169, 0.45);
+    }
+
+    /* Botão hambúrguer do mobile */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.7);
+      color: var(--texto-escuro);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* 
+      ======================================================
+      HERO / PRIMEIRA DOBRA
+      Parte principal parecida com o print enviado.
+      Aqui altera título, texto, imagem principal e cards.
+      ======================================================
+    */
+
+    .hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 155px 0 90px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  /*
+    Fundo com imagem de estética.
+    A imagem aparece suave, sem atrapalhar o texto.
+  */
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(248, 231, 239, 0.96) 0%,
+      rgba(248, 231, 239, 0.88) 42%,
+      rgba(248, 231, 239, 0.58) 68%,
+      rgba(248, 231, 239, 0.34) 100%
+    ),
+    url("imagens/imagem-2.png");
+
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    /* Pequena etiqueta acima do título */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.62);
+      color: #5e4c55;
+      font-size: 12px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rosa-principal);
+    }
+
+    /* Título grande */
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 6vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -2px;
+      font-weight: 500;
+      max-width: 690px;
+    }
+
+    /* Palavra destacada em itálico */
+    .hero h1 em {
+      color: #b37b96;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Texto abaixo do título */
+    .hero-description {
+      margin-top: 30px;
+      max-width: 590px;
+      font-size: 20px;
+      line-height: 1.8;
+      color: var(--texto-suave);
+    }
+
+    /* Área dos botões */
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 60px;
+      padding: 0 34px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--rosa-principal);
+      color: #fff;
+      box-shadow: 0 18px 45px rgba(201, 143, 169, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 58px rgba(201, 143, 169, 0.45);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--borda);
+      color: var(--texto-escuro);
+      background: rgba(255,255,255,0.4);
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      transform: translateY(-4px);
+    }
+
+    /* Prova social abaixo dos botões */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 44px;
+      color: var(--texto-suave);
+      font-size: 14px;
+    }
+
+    .avatars {
+      display: flex;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--rosa-principal);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      margin-left: -10px;
+    }
+
+    .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .stars {
+      color: #c98fa9;
+      letter-spacing: 3px;
+      margin-bottom: 5px;
+    }
+
+    /* Área da imagem principal */
+    .hero-visual {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Imagem principal grande */
+    .hero-image {
+      width: 100%;
+      height: 610px;
+      border-radius: 46px;
+      object-fit: cover;
+      box-shadow: var(--sombra);
+      filter: saturate(0.95) contrast(0.96);
+    }
+
+    /* Sobreposição rosada para deixar a imagem combinando com o site */
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      border-radius: 46px;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 224, 236, 0.18),
+        rgba(91, 36, 64, 0.12)
+      );
+      pointer-events: none;
+    }
+
+    /* Cards flutuantes sobre a imagem */
+    .floating-card {
+      position: absolute;
+      z-index: 5;
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: 0 18px 45px rgba(70, 40, 55, 0.14);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card small {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      margin-bottom: 8px;
+    }
+
+    .floating-card strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 600;
+    }
+
+    .card-top {
+      top: 36px;
+      left: -45px;
+    }
+
+    .card-bottom {
+      right: -35px;
+      bottom: 58px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation-delay: 1.2s;
+    }
+
+    .card-bottom .circle {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--rosa-principal);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    /* 
+      ======================================================
+      SEÇÃO SOBRE
+      Apresentação institucional da clínica.
+      ======================================================
+    */
+
+    section {
+      padding: 95px 0;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: #a86e89;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4vw, 62px);
+      line-height: 1.05;
+      font-weight: 500;
+      letter-spacing: -1px;
+    }
+
+    .section-text {
+      margin-top: 20px;
+      color: var(--texto-suave);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 520px;
+      border-radius: 38px;
+      object-fit: cover;
+      box-shadow: var(--sombra);
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.58);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 38px;
+      padding: 48px;
+      box-shadow: 0 20px 60px rgba(118, 64, 91, 0.10);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .feature {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--rosa-card);
+      display: grid;
+      place-items: center;
+      margin-bottom: 15px;
+      color: #9f5878;
+      font-weight: 800;
+    }
+
+    .feature h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: var(--texto-suave);
+      line-height: 1.6;
+    }
+
+    /* 
+      ======================================================
+      PROCEDIMENTOS
+      Cards com serviços da clínica.
+      Para alterar serviços, edite os textos dentro dos cards.
+      ======================================================
+    */
+
+    .procedures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .procedure-card {
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 32px;
+      padding: 26px;
+      transition: 0.25s ease;
+      box-shadow: 0 16px 45px rgba(118, 64, 91, 0.08);
+    }
+
+    .procedure-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 26px 65px rgba(118, 64, 91, 0.16);
+    }
+
+    .procedure-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 24px;
+      margin-bottom: 22px;
+    }
+
+    .procedure-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .procedure-card p {
+      color: var(--texto-suave);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .procedure-card a {
+      color: #9f5878;
+      font-weight: 700;
+    }
+     /* 
+  ======================================================
+  ANTES E DEPOIS
+  Sessão para mostrar resultados visuais dos procedimentos.
+  Para trocar as fotos, altere os links das imagens no HTML.
+  ======================================================
+*/
+
+.before-after {
+  position: relative;
+}
+
+.before-after-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.before-after-card {
+  background: rgba(255,255,255,0.66);
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 34px;
+  padding: 20px;
+  box-shadow: 0 18px 50px rgba(118, 64, 91, 0.10);
+  transition: 0.25s ease;
+}
+
+.before-after-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 70px rgba(118, 64, 91, 0.18);
+}
+
+/* Área onde ficam as duas fotos lado a lado */
+.before-after-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Cada imagem individual */
+.before-after-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  height: 260px;
+}
+
+/* Foto em si */
+.before-after-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Etiqueta “Antes” e “Depois” em cima das fotos */
+.photo-label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(10px);
+  color: #9f5878;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Texto abaixo das fotos */
+.before-after-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.before-after-card p {
+  color: var(--texto-suave);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* Aviso ético abaixo da sessão */
+.result-note {
+  margin-top: 30px;
+  padding: 20px 24px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.58);
+  border: 1px solid rgba(255,255,255,0.7);
+  color: var(--texto-suave);
+  font-size: 14px;
+  line-height: 1.7;
+}
+    /* 
+      ======================================================
+      RESULTADOS / NÚMEROS
+      Área institucional para passar confiança.
+      ======================================================
+    */
+
+    .results {
+      background: rgba(255,255,255,0.38);
+      border-top: 1px solid rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 38px 22px;
+      background: rgba(255,255,255,0.66);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      color: #9f5878;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .stat-card span {
+      color: var(--texto-suave);
+      font-size: 15px;
+    }
+
+    /* 
+      ======================================================
+      GALERIA DA CLÍNICA
+      Espaço para fotos do ambiente.
+      ======================================================
+    */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 32px;
+      box-shadow: 0 20px 50px rgba(118, 64, 91, 0.12);
+    }
+
+    .gallery-grid img:first-child {
+      height: 640px;
+      grid-row: span 2;
+    }
+
+    /* 
+      ======================================================
+      DEPOIMENTOS
+      Cards de comentários fictícios de clientes.
+      ======================================================
+    */
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: 0 16px 45px rgba(118, 64, 91, 0.08);
+    }
+
+    .testimonial-card .stars {
+      margin-bottom: 18px;
+    }
+
+    .testimonial-card p {
+      color: var(--texto-suave);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--rosa-card);
+      display: grid;
+      place-items: center;
+      color: #9f5878;
+      font-weight: 800;
+    }
+
+    .client strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .client span {
+      color: var(--texto-suave);
+      font-size: 13px;
+    }
+
+    /* 
+      ======================================================
+      CONTATO
+      Última chamada para ação.
+      ======================================================
+    */
+
+    .contact-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 44px;
+      padding: 70px;
+      background:
+        linear-gradient(135deg, rgba(201,143,169,0.95), rgba(157,88,120,0.95)),
+        url("https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      box-shadow: var(--sombra);
+    }
+
+    .contact-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 70px);
+      line-height: 1;
+      font-weight: 500;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .contact-box p {
+      max-width: 620px;
+      font-size: 18px;
+      line-height: 1.8;
+      opacity: 0.92;
+      margin-bottom: 35px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 0 30px;
+      border-radius: 999px;
+      background: white;
+      color: #9f5878;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      color: white;
+      font-weight: 800;
+      transition: 0.25s ease;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-4px);
+    }
+
+    /* 
+      ======================================================
+      RODAPÉ
+      Informações finais da clínica.
+      ======================================================
+    */
+
+    footer {
+      padding: 44px 0;
+      color: var(--texto-suave);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      border-top: 1px solid var(--borda);
+      padding-top: 28px;
+      font-size: 14px;
+    }
+
+    /* 
+      ======================================================
+      BOTÃO FIXO DO WHATSAPP
+      Altere o link do WhatsApp no HTML.
+      ======================================================
+    */
+
+    .whatsapp-fixed {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #25d366;
+  color: white;
+  display: grid;
+  place-items: center;
+  z-index: 999;
+  box-shadow: 0 18px 45px rgba(37, 211, 102, 0.35);
+  animation: pulseWhatsapp 2.2s infinite;
+  transition: 0.25s ease;
+}
+
+.whatsapp-fixed:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.whatsapp-fixed svg {
+  width: 35px;
+  height: 35px;
+  display: block;
+}
+
+    @keyframes pulseWhatsapp {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 18px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+    
+	/* 
+  ======================================================
+  LOCALIZAÇÃO / GOOGLE MAPS
+  Sessão para mostrar endereço, horários e mapa.
+  Para trocar o mapa, altere o iframe no HTML.
+  ======================================================
+*/
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.location-info {
+  background: rgba(255,255,255,0.66);
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 34px;
+  padding: 36px;
+  box-shadow: 0 18px 50px rgba(118, 64, 91, 0.10);
+}
+
+.location-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.location-info p {
+  color: var(--texto-suave);
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* Cada linha de informação: endereço, horário, telefone */
+.location-item {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(70, 40, 55, 0.10);
+}
+
+.location-item:last-of-type {
+  border-bottom: none;
+}
+
+.location-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: var(--rosa-card);
+  color: #9f5878;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.location-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--texto-escuro);
+}
+
+.location-item span {
+  display: block;
+  color: var(--texto-suave);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* Botões da sessão localização */
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+/* Caixa onde fica o mapa */
+.map-box {
+  overflow: hidden;
+  border-radius: 34px;
+  min-height: 520px;
+  box-shadow: 0 18px 50px rgba(118, 64, 91, 0.12);
+  border: 1px solid rgba(255,255,255,0.75);
+  background: rgba(255,255,255,0.55);
+}
+
+/* Mapa incorporado */
+.map-box iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  border: 0;
+  display: block;
+}
+
+    /* 
+      ======================================================
+      RESPONSIVIDADE PARA TABLET
+      ======================================================
+    */
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 135px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .hero-image {
+        height: 560px;
+      }
+
+      .procedures-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: auto;
+        height: 340px;
+      }
+    }
+
+    /* 
+      ======================================================
+      RESPONSIVIDADE PARA CELULAR
+      Aqui foi ajustado para evitar imagem cortada e excesso de espaço.
+      ======================================================
+    */
+
+    @media (max-width: 768px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      header {
+        padding: 16px 0;
+      }
+
+      .nav-links,
+      .btn-header {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+	  
+	  @media (max-width: 768px) {
+  /* 
+    LOCALIZAÇÃO NO MOBILE
+    Faz o card de endereço ficar em cima
+    e o mapa ficar embaixo, ocupando 100% da largura.
+  */
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .location-info {
+    width: 100%;
+    padding: 28px 22px;
+    border-radius: 30px;
+  }
+
+  .location-info h3 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .location-info p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .location-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 0;
+  }
+
+  .location-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+
+  .location-item strong {
+    font-size: 15px;
+  }
+
+  .location-item span {
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: normal;
+  }
+
+  .location-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .location-actions .btn-primary,
+  .location-actions .btn-secondary {
+    width: 100%;
+  }
+
+  .map-box {
+    width: 100%;
+    min-height: 360px;
+    height: 360px;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .map-box iframe {
+    width: 100%;
+    height: 360px;
+    min-height: 360px;
+    display: block;
+  }
+}
+
+      /* Menu aberto no mobile */
+      .nav-links.active {
+        position: absolute;
+        top: 76px;
+        left: 14px;
+        right: 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 24px;
+        border-radius: 24px;
+        background: rgba(255,247,250,0.96);
+        box-shadow: 0 20px 50px rgba(70,40,55,0.14);
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 120px 0 55px;
+      }
+
+      .hero-grid {
+        gap: 42px;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+      }
+
+      .hero h1 {
+        font-size: 50px;
+        letter-spacing: -1px;
+      }
+
+      .hero-description {
+        font-size: 17px;
+        line-height: 1.65;
+        margin-top: 22px;
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        min-height: 58px;
+      }
+
+      .social-proof {
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      /* 
+        IMPORTANTE:
+        No mobile a imagem fica menos alta e com object-position central.
+        Isso evita corte estranho igual você comentou no outro print.
+      */
+      .hero-image {
+        height: 430px;
+        border-radius: 34px;
+        object-position: center center;
+      }
+
+      .hero-image-wrap {
+        border-radius: 34px;
+      }
+
+      .floating-card {
+        padding: 14px 16px;
+        border-radius: 18px;
+      }
+
+      .card-top {
+        top: 16px;
+        left: 12px;
+      }
+
+      .card-bottom {
+        right: 12px;
+        bottom: 18px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .about-card {
+        padding: 28px;
+        border-radius: 30px;
+      }
+
+      .about-image {
+        height: 390px;
+        border-radius: 30px;
+      }
+
+      .features,
+      .procedures-grid,
+	  .before-after-grid,
+	  .testimonials-grid,
+	  .stats-grid,
+	  .gallery-grid
+	  .location-grid  {
+        grid-template-columns: 1fr;
+}
+ 
+ .before-after-photo {
+  height: 230px;
+}
+
+      .procedure-card img {
+        height: 220px;
+      }
+
+      .gallery-grid img,
+      .gallery-grid img:first-child {
+        height: 280px;
+      }
+
+      .contact-box {
+        padding: 42px 26px;
+        border-radius: 32px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .whatsapp-fixed {
+        width: 62px;
+        height: 62px;
+        right: 18px;
+        bottom: 18px;
+        font-size: 29px;
+      }
+	  .location-info {
+  padding: 28px;
+  border-radius: 30px;
+}
+
+.map-box {
+  min-height: 360px;
+  border-radius: 30px;
+}
+
+.map-box iframe {
+  min-height: 360px;
+}
+
+.location-actions .btn-primary,
+.location-actions .btn-secondary {
+  width: 100%;
+}
+    }
+
+    @media (max-width: 420px) {
+      .logo-text strong {
+        font-size: 20px;
+      }
+
+      .logo-text span {
+        font-size: 8px;
+        letter-spacing: 3px;
+      }
+
+      .logo-icon {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hero h1 {
+        font-size: 43px;
+      }
+
+      .hero-image {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 
+    ======================================================
+    CABEÇALHO DO SITE
+    Para trocar o nome da clínica, altere "Jana Andrade".
+    Para trocar links do menu, altere os href="#..."
+    ======================================================
+  -->
+  <header id="header">
+    <div class="container navbar">
+
+      <!-- LOGO / MARCA -->
+      <a href="#" class="logo">
+        <!-- Aqui você pode colocar uma imagem de logo no lugar da letra J -->
+        <div class="logo-icon">J</div>
+
+        <div class="logo-text">
+          <strong>Jana Andrade</strong>
+          <span>Estética Premium</span>
+        </div>
+      </a>
+
+      <!-- MENU DESKTOP E MOBILE -->
+      <nav class="nav-links" id="navLinks">
+  <a href="#inicio">Início</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#procedimentos">Procedimentos</a>
+  <a href="#antes-depois">Antes e depois</a>
+  <a href="#resultados">Resultados</a>
+  <a href="#clinica">Clínica</a>
+  <a href="#contato">Contato</a>
+  </nav>
+
+      <!-- BOTÃO DO CABEÇALHO -->
+      <a href="#contato" class="btn-header">
+        Agendar Avaliação →
+      </a>
+
+      <!-- BOTÃO HAMBÚRGUER DO MOBILE -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- 
+    ======================================================
+    HERO / PRIMEIRA PARTE DO SITE
+    Aqui fica a chamada principal parecida com o print.
+    ======================================================
+  -->
+  <main id="inicio" class="hero">
+    <div class="container hero-grid">
+
+      <!-- TEXTO PRINCIPAL -->
+      <div class="hero-content">
+        <span class="eyebrow">Atendimento personalizado · SP</span>
+
+        <h1>
+          Realce sua beleza com <em>sofisticação</em>, autoestima e cuidado personalizado.
+        </h1>
+
+        <p class="hero-description">
+          Tratamentos estéticos modernos para mulheres que desejam se sentir ainda mais confiantes,
+          radiantes e bem cuidadas. Uma experiência acolhedora, discreta e exclusiva.
+        </p>
+
+        <div class="hero-actions">
+          <!-- Altere o número do WhatsApp aqui -->
+          <a 
+            href="https://wa.me/5599999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação."
+            class="btn-primary"
+            target="_blank"
+          >
+            Agendar pelo WhatsApp →
+          </a>
+
+          <a href="#procedimentos" class="btn-secondary">
+            Ver procedimentos →
+          </a>
+        </div>
+
+        <!-- PROVA SOCIAL -->
+        <div class="social-proof">
+          <div class="avatars">
+            <div class="avatar">P</div>
+            <div class="avatar">G</div>
+            <div class="avatar">K</div>
+            <div class="avatar">A</div>
+          </div>
+
+          <div>
+            <div class="stars">★★★★★</div>
+            <span>+500 clientes encantadas · 5,0 estrelas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGEM PRINCIPAL -->
+      <div class="hero-visual">
+
+        <!-- 
+          IMAGEM DO HERO:
+          Troque o link abaixo por uma foto real da clínica, sala de atendimento ou profissional.
+        -->
+        <div class="hero-image-wrap">
+          <img 
+            class="hero-image"
+            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85" 
+            alt="Sala de estética moderna e elegante"
+          />
+        </div>
+
+        <!-- CARD FLUTUANTE SUPERIOR -->
+        <div class="floating-card card-top">
+          <small>Resultado</small>
+          <strong>+98% satisfação</strong>
+        </div>
+
+        <!-- CARD FLUTUANTE INFERIOR -->
+        <div class="floating-card card-bottom">
+          <div class="circle">J</div>
+          <div>
+            <small>Atendimento</small>
+            <strong>100% personalizado</strong>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 
+    ======================================================
+    SOBRE A CLÍNICA
+    Aqui você apresenta a profissional ou empresa.
+    ======================================================
+  -->
+  <section id="sobre">
+    <div class="container about-grid">
+
+      <!-- IMAGEM SOBRE -->
+      <img 
+        class="about-image"
+        src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1000&q=85" 
+        alt="Profissional de estética realizando atendimento"
+      />
+
+      <div class="about-card">
+        <span class="section-label">Sobre a clínica</span>
+
+        <h2 class="section-title">
+          Um espaço pensado para cuidado, beleza e bem-estar.
+        </h2>
+
+        <p class="section-text">
+          A Jana Andrade Estética Premium nasceu para oferecer uma experiência estética mais humana,
+          elegante e personalizada. Cada atendimento é realizado com escuta, técnica e atenção aos detalhes.
+        </p>
+
+        <!-- DIFERENCIAIS -->
+        <div class="features">
+
+          <div class="feature">
+            <div class="feature-icon">✓</div>
+            <h3>Avaliação individual</h3>
+            <p>Cada protocolo é escolhido de acordo com suas necessidades, objetivos e rotina.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">✦</div>
+            <h3>Ambiente premium</h3>
+            <p>Espaço acolhedor, reservado e preparado para uma experiência sofisticada.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">♡</div>
+            <h3>Cuidado humanizado</h3>
+            <p>Atendimento próximo, delicado e focado na sua autoestima.</p>
+          </div>
+
+          <div class="feature">
+            <div class="feature-icon">★</div>
+            <h3>Resultados reais</h3>
+            <p>Protocolos modernos com foco em naturalidade, segurança e beleza.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ======================================================
+    PROCEDIMENTOS
+    Cada card representa um serviço.
+    Para trocar imagem, título ou texto, edite cada .procedure-card.
+    ======================================================
+  -->
+  <section id="procedimentos">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Procedimentos</span>
+        <h2 class="section-title">
+          Tratamentos para valorizar sua beleza natural.
+        </h2>
+        <p class="section-text">
+          Protocolos faciais e corporais criados para quem busca cuidado, autoestima e resultados com elegância.
+        </p>
+      </div>
+
+      <div class="procedures-grid">
+
+        <article class="procedure-card">
+          <img 
+            src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=85" 
+            alt="Limpeza de pele"
+          />
+          <h3>Limpeza de Pele</h3>
+          <p>
+            Higienização profunda, remoção de impurezas e finalização calmante para uma pele mais leve e luminosa.
+          </p>
+          <a href="#contato">Agendar avaliação →</a>
+        </article>
+
+        <article class="procedure-card">
+          <img 
+            src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=85" 
+            alt="Massagem modeladora"
+          />
+          <h3>Modeladora</h3>
+          <p>
+            Técnica corporal para auxiliar na melhora do contorno, circulação e sensação de bem-estar.
+          </p>
+          <a href="#contato">Agendar avaliação →</a>
+        </article>
+
+        <article class="procedure-card">
+          <img 
+            src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=900&q=85" 
+            alt="Tratamento facial"
+          />
+          <h3>Revitalização Facial</h3>
+          <p>
+            Protocolo para devolver viço, hidratação e aparência descansada para a pele.
+          </p>
+          <a href="#contato">Agendar avaliação →</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  
+    <!-- 
+    ======================================================
+    ANTES E DEPOIS
+    Sessão para mostrar resultados dos procedimentos.
+    IMPORTANTE:
+    Use fotos reais autorizadas pela cliente.
+    Evite prometer resultado garantido.
+    ======================================================
+  -->
+  <section id="antes-depois" class="before-after">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Antes e depois</span>
+
+        <h2 class="section-title">
+          Resultados que valorizam a beleza natural.
+        </h2>
+
+        <p class="section-text">
+          Confira alguns exemplos visuais de protocolos estéticos realizados com cuidado,
+          técnica e acompanhamento personalizado.
+        </p>
+      </div>
+
+      <div class="before-after-grid">
+
+        <!-- CARD 1 - RESULTADO FACIAL -->
+        <article class="before-after-card">
+
+          <div class="before-after-images">
+
+            <!-- FOTO ANTES -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/antes-2.png" 
+                alt="Antes do tratamento facial"
+              />
+              <span class="photo-label">Antes</span>
+            </div>
+
+            <!-- FOTO DEPOIS -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/depois-2.png" 
+                alt="Depois do tratamento facial"
+              />
+              <span class="photo-label">Depois</span>
+            </div>
+
+          </div>
+
+          <h3>Revitalização facial</h3>
+
+          <p>
+            Protocolo focado em hidratação, luminosidade e aparência mais descansada da pele.
+          </p>
+        </article>
+
+        <!-- CARD 2 - LIMPEZA DE PELE -->
+        <article class="before-after-card">
+
+          <div class="before-after-images">
+
+            <!-- FOTO ANTES -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/antes-3.png" 
+                alt="Antes da limpeza de pele"
+              />
+              <span class="photo-label">Antes</span>
+            </div>
+
+            <!-- FOTO DEPOIS -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/depois-3.png" 
+                alt="Depois da limpeza de pele"
+              />
+              <span class="photo-label">Depois</span>
+            </div>
+
+          </div>
+
+          <h3>Limpeza de pele</h3>
+
+          <p>
+            Tratamento para pele com sensação mais limpa, uniforme e preparada para receber cuidados.
+          </p>
+        </article>
+
+        <!-- CARD 3 - SUBCISÃO -->
+        <article class="before-after-card">
+
+          <div class="before-after-images">
+
+            <!-- FOTO ANTES -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/antes-4.png" 
+                alt="Antes do protocolo corporal"
+              />
+              <span class="photo-label">Antes</span>
+            </div>
+
+            <!-- FOTO DEPOIS -->
+            <div class="before-after-photo">
+              <img 
+                src="imagens/depois-4.png" 
+                alt="Depois do protocolo corporal"
+              />
+              <span class="photo-label">Depois</span>
+            </div>
+
+          </div>
+
+          <h3>Subcisão</h3>
+
+          <p>
+            Subcisão Avançada.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- AVISO IMPORTANTE -->
+      <div class="result-note">
+        <strong>Observação:</strong>
+        os resultados podem variar de pessoa para pessoa, conforme avaliação individual,
+        rotina de cuidados, organismo e quantidade de sessões indicadas.
+      </div>
+
+    </div>
+  </section>
+  
+  <!-- 
+    ======================================================
+    RESULTADOS / NÚMEROS
+    Números fictícios para fortalecer autoridade.
+    ======================================================
+  -->
+  <section id="resultados" class="results">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <strong>500+</strong>
+          <span>clientes atendidas</span>
+        </div>
+
+        <div class="stat-card">
+          <strong>5.0</strong>
+          <span>avaliação média</span>
+        </div>
+
+        <div class="stat-card">
+          <strong>98%</strong>
+          <span>índice de satisfação</span>
+        </div>
+
+        <div class="stat-card">
+          <strong>7+</strong>
+          <span>protocolos personalizados</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ======================================================
+    GALERIA DA CLÍNICA
+    Use fotos reais do ambiente da cliente.
+    ======================================================
+  -->
+  <section id="clinica">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Nossa clínica</span>
+        <h2 class="section-title">
+          Um ambiente delicado, moderno e acolhedor.
+        </h2>
+        <p class="section-text">
+          Cada detalhe foi pensado para transformar seu momento de cuidado em uma experiência agradável e exclusiva.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <img 
+          src="imagens/imagem-1.avif" 
+          alt="Ambiente de clínica estética"
+        />
+
+        <img 
+          src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=85" 
+          alt="Sala de estética"
+        />
+
+        <img 
+          src="https://images.unsplash.com/photo-1596178060671-7a80dc8059ea?auto=format&fit=crop&w=900&q=85" 
+          alt="Produtos de estética"
+        />
+
+        <img 
+          src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=85" 
+          alt="Espaço de spa"
+        />
+
+        <img 
+          src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85" 
+          alt="Cuidados com a pele"
+        />
+      </div>
+
+    </div>
+  </section>
+  
+    
+
+  <!-- 
+    ======================================================
+    DEPOIMENTOS
+    Comentários fictícios para simular site real.
+    ======================================================
+  -->
+  <section>
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Depoimentos</span>
+        <h2 class="section-title">
+          Experiências de quem já se cuidou conosco.
+        </h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Atendimento impecável, ambiente lindo e muito acolhedor. Saí me sentindo renovada.”
+          </p>
+          <div class="client">
+            <div class="client-avatar">M</div>
+            <div>
+              <strong>Mariana Lopes</strong>
+              <span>Cliente há 8 meses</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Gostei muito da avaliação. O tratamento foi pensado exatamente para o que eu precisava.”
+          </p>
+          <div class="client">
+            <div class="client-avatar">C</div>
+            <div>
+              <strong>Camila Rocha</strong>
+              <span>Tratamento facial</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>
+            “Além do resultado, o cuidado no atendimento faz toda diferença. Recomendo muito.”
+          </p>
+          <div class="client">
+            <div class="client-avatar">A</div>
+            <div>
+              <strong>Ana Beatriz</strong>
+              <span>Protocolo corporal</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- 
+    ======================================================
+    LOCALIZAÇÃO / GOOGLE MAPS
+    Aqui você mostra o endereço da clínica e o mapa.
+    
+    COMO TROCAR O MAPA:
+    1. Abra o Google Maps.
+    2. Pesquise o endereço da clínica.
+    3. Clique em "Compartilhar".
+    4. Clique em "Incorporar um mapa".
+    5. Copie o código iframe.
+    6. Substitua o iframe abaixo pelo iframe do endereço real.
+    ======================================================
+  -->
+  <section id="localizacao">
+    <div class="container">
+
+      <div class="section-header">
+        <span class="section-label">Localização</span>
+
+        <h2 class="section-title">
+          Estamos em uma região de fácil acesso.
+        </h2>
+
+        <p class="section-text">
+          Atendimento com horário agendado em um espaço reservado, confortável e preparado
+          para oferecer uma experiência premium.
+        </p>
+      </div>
+
+      <div class="location-grid">
+
+        <!-- CARD COM INFORMAÇÕES DO ENDEREÇO -->
+        <div class="location-info">
+          <h3>Jana Andrade Estética</h3>
+
+          <p>
+            Visite nosso espaço e viva uma experiência completa de cuidado,
+            beleza e bem-estar.
+          </p>
+
+          <!-- ENDEREÇO -->
+          <div class="location-item">
+            <div class="location-icon">📍</div>
+            <div>
+              <strong>Endereço</strong>
+              <span>
+                Av. Paulista, 1000 - Bela Vista<br>
+                São Paulo - SP, 01310-100
+              </span>
+            </div>
+          </div>
+
+          <!-- HORÁRIO DE FUNCIONAMENTO -->
+          <div class="location-item">
+            <div class="location-icon">⏰</div>
+            <div>
+              <strong>Horário de atendimento</strong>
+              <span>
+                Segunda a sexta: 09h às 19h<br>
+                Sábado: 09h às 14h
+              </span>
+            </div>
+          </div>
+
+          <!-- CONTATO -->
+          <div class="location-item">
+            <div class="location-icon">☎</div>
+            <div>
+              <strong>Contato</strong>
+              <span>
+                WhatsApp: (11) 99999-9999<br>
+                Atendimento somente com agendamento
+              </span>
+            </div>
+          </div>
+
+          <div class="location-actions">
+            <!-- 
+              BOTÃO DE ROTA:
+              Troque o endereço dentro do link pelo endereço real da clínica.
+            -->
+            <a
+              class="btn-primary"
+              href="https://www.google.com/maps/search/?api=1&query=Av.%20Paulista%201000%20São%20Paulo%20SP"
+              target="_blank"
+            >
+              Como chegar →
+            </a>
+
+            <!-- 
+              BOTÃO DO WHATSAPP:
+              Troque o número pelo WhatsApp real.
+            -->
+            <a
+              class="btn-secondary"
+              href="https://wa.me/5599999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação."
+              target="_blank"
+            >
+              Agendar visita →
+            </a>
+          </div>
+        </div>
+
+        <!-- MAPA DO GOOGLE MAPS -->
+        <div class="map-box">
+          <!-- 
+            IFRAME DO GOOGLE MAPS:
+            Este é um endereço fictício de exemplo.
+            Substitua pelo iframe real copiado do Google Maps.
+          -->
+          <iframe 
+            src="https://www.google.com/maps?q=Av.%20Paulista%201000%20São%20Paulo%20SP&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ======================================================
+    CONTATO / CHAMADA FINAL
+    Altere WhatsApp, endereço e redes sociais conforme o cliente.
+    ======================================================
+  -->
+  <section id="contato">
+    <div class="container">
+
+      <div class="contact-box">
+        <h2>
+          Pronta para viver uma experiência de cuidado premium?
+        </h2>
+
+        <p>
+          Agende sua avaliação e descubra o protocolo ideal para realçar sua beleza com naturalidade,
+          segurança e sofisticação.
+        </p>
+
+        <div class="contact-actions">
+          <a 
+            href="https://wa.me/5599999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação."
+            class="btn-white"
+            target="_blank"
+          >
+            Chamar no WhatsApp →
+          </a>
+
+          <a 
+            href="https://www.instagram.com/"
+            class="btn-outline-white"
+            target="_blank"
+          >
+            Ver Instagram →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 
+    ======================================================
+    RODAPÉ
+    Informações finais.
+    ======================================================
+  -->
+  <footer>
+    <div class="container footer-content">
+      <p>© 2026 Jana Andrade Estética Premium. Todos os direitos reservados.</p>
+      <p>São Paulo · Atendimento com horário agendado</p>
+    </div>
+  </footer>
+
+  <!-- 
+    ======================================================
+    BOTÃO FIXO DO WHATSAPP
+    Troque o número 5599999999999 pelo número real.
+    Formato: 55 + DDD + número.
+    ======================================================
+  -->
+  <a 
+  class="whatsapp-fixed"
+  href="https://wa.me/5599999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação."
+  target="_blank"
+  aria-label="Chamar no WhatsApp"
+>
+  <!-- Ícone oficial estilo WhatsApp em SVG -->
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="34" 
+    height="34" 
+    viewBox="0 0 24 24" 
+    fill="currentColor"
+  >
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.55 0 .24 5.31.24 11.84c0 2.09.55 4.14 1.59 5.94L0 24l6.38-1.67a11.84 11.84 0 0 0 5.7 1.45h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.16-1.23-6.14-3.41-8.46ZM12.09 21.78h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.22-3.78.99 1.01-3.69-.24-.38a9.82 9.82 0 0 1-1.51-5.27C2.19 6.41 6.62 2 12.08 2a9.78 9.78 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.43 9.89-9.88 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+  </svg>
+</a>
+
+  <script>
+    /*
+      ======================================================
+      JAVASCRIPT DO SITE
+      Aqui ficam pequenos efeitos:
+      - menu muda ao rolar
+      - menu mobile abre e fecha
+      ======================================================
+    */
+
+    // Seleciona o cabeçalho
+    const header = document.getElementById("header");
+
+    // Quando o usuário rolar a página, adiciona uma classe para mudar o fundo do menu
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    });
+
+    // Seleciona botão mobile e menu
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    // Abre/fecha menu no celular
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    // Fecha o menu mobile quando clicar em algum link
+    const links = navLinks.querySelectorAll("a");
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
